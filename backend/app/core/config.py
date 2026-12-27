@@ -18,6 +18,13 @@ class Settings(BaseSettings):
     postgres_db:str
     postgres_host:str
     postgres_port:int
+    jwt_secret_key: SecretStr = Field(min_length=32)
+
+    access_token_expire_minutes: int = Field(
+        default=30,
+        ge=1,
+        le=120
+    )
 
     model_config = SettingsConfigDict(
         env_file=".env",
